@@ -1,0 +1,449 @@
+[
+  {
+    "ticket_id": "INC-20261118-0001",
+    "created_at": "2026-11-18T09:14:22Z",
+    "user_id": "SO-EMP-1002",
+    "user_role": "employee",
+    "status": "Auto-Resolved",
+    "escalation_reason": null,
+    "extraction": {
+      "app_name": "Docker Desktop",
+      "error_code": "WSL_E_DEFAULT_DISTRO_NOT_FOUND",
+      "error_summary": "Docker Desktop failed to initialize the WSL2 backend because no default Linux distribution is registered.",
+      "severity": "High",
+      "box_2d": [
+        210,
+        145,
+        620,
+        860
+      ],
+      "visible_text": "Docker Desktop - Unexpected WSL error. Code: WSL_E_DEFAULT_DISTRO_NOT_FOUND. error during connect: Docker daemon is not running."
+    },
+    "triage": {
+      "root_cause": "Docker Desktop cannot start its WSL2 backend because Windows has no registered default WSL2 Linux distribution or the WSL kernel requires an update.",
+      "remediation_steps": [
+        "Open Windows PowerShell and run wsl --status and wsl --list --verbose to check installed distributions.",
+        "Install Ubuntu and set it as the default WSL2 distribution using wsl --install -d Ubuntu and wsl --set-default Ubuntu.",
+        "Update the WSL kernel with wsl --update.",
+        "Quit Docker Desktop from the system tray, wait 10 seconds, and launch it again."
+      ],
+      "executable_command": "wsl --status && wsl --list --verbose && wsl --set-default Ubuntu && wsl --update",
+      "cited_sop": "SOP-DOCKER-01.md",
+      "confidence": 0.94
+    },
+    "retrieval": [
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.01639
+      }
+    ],
+    "telemetry": {
+      "vision_ms": 742,
+      "rag_ms": 58,
+      "llm_ms": 341,
+      "total_ms": 1141
+    },
+    "ai_draft": null,
+    "screenshot": null,
+    "resolved_by": null,
+    "resolved_at": null,
+    "resolution_notes": null
+  },
+  {
+    "ticket_id": "INC-20261121-0002",
+    "created_at": "2026-11-21T14:37:09Z",
+    "user_id": "SO-EMP-1003",
+    "user_role": "employee",
+    "status": "Auto-Resolved",
+    "escalation_reason": null,
+    "extraction": {
+      "app_name": "VS Code Terminal",
+      "error_code": "CUDA_OUT_OF_MEMORY",
+      "error_summary": "PyTorch training script crashed with torch.cuda.OutOfMemoryError after exhausting 4GB GPU VRAM.",
+      "severity": "Medium",
+      "box_2d": [
+        410,
+        80,
+        890,
+        940
+      ],
+      "visible_text": "torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 512.00 MiB. GPU 0 has a total capacity of 4.00 GiB of which 128.00 MiB is free."
+    },
+    "triage": {
+      "root_cause": "The active PyTorch workload exceeded available 4GB GPU VRAM due to batch size, stale GPU processes, or CUDA allocator fragmentation.",
+      "remediation_steps": [
+        "Run nvidia-smi to check for orphaned Python or Jupyter processes holding GPU memory and close unused sessions.",
+        "Set PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True before starting the training run.",
+        "Reduce batch_size by half and enable gradient accumulation and mixed precision with torch.amp.autocast.",
+        "Release cached blocks between stages with torch.cuda.empty_cache()."
+      ],
+      "executable_command": "nvidia-smi && set PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True",
+      "cited_sop": "SOP-PYTHON-02.md",
+      "confidence": 0.91
+    },
+    "retrieval": [
+      {
+        "source": "SOP-PYTHON-02.md",
+        "access_level": "employee",
+        "score": 0.01613
+      }
+    ],
+    "telemetry": {
+      "vision_ms": 688,
+      "rag_ms": 47,
+      "llm_ms": 389,
+      "total_ms": 1124
+    },
+    "ai_draft": null,
+    "screenshot": null,
+    "resolved_by": null,
+    "resolved_at": null,
+    "resolution_notes": null
+  },
+  {
+    "ticket_id": "INC-20261124-0003",
+    "created_at": "2026-11-24T10:42:17Z",
+    "user_id": "SO-EMP-1001",
+    "user_role": "employee",
+    "status": "Auto-Resolved",
+    "escalation_reason": null,
+    "extraction": {
+      "app_name": "Google Chrome",
+      "error_code": "DNS_PROBE_FINISHED_NXDOMAIN",
+      "error_summary": "Internal GitLab host failed DNS resolution while connected to the corporate VPN.",
+      "severity": "Medium",
+      "box_2d": [
+        180,
+        220,
+        540,
+        790
+      ],
+      "visible_text": "This site can't be reached. Check if there is a typo in gitlab.internal.corp. DNS_PROBE_FINISHED_NXDOMAIN."
+    },
+    "triage": {
+      "root_cause": "Stale negative DNS entries cached before VPN connection or VPN interface routing prevented internal hostname resolution.",
+      "remediation_steps": [
+        "Flush the Windows DNS cache with ipconfig /flushdns.",
+        "Inspect VPN adapter DNS servers using ipconfig /all.",
+        "Test internal resolution with nslookup <HOST> <INTERNAL_DNS> using the corporate DNS IP from ipconfig /all.",
+        "Disconnect the VPN client, wait 10 seconds, reconnect using the Corporate Split-Tunnel profile, and flush DNS again."
+      ],
+      "executable_command": "ipconfig /flushdns && ipconfig /all",
+      "cited_sop": "SOP-NETWORK-04.md",
+      "confidence": 0.92
+    },
+    "retrieval": [
+      {
+        "source": "SOP-NETWORK-04.md",
+        "access_level": "employee",
+        "score": 0.01639
+      }
+    ],
+    "telemetry": {
+      "vision_ms": 815,
+      "rag_ms": 64,
+      "llm_ms": 318,
+      "total_ms": 1197
+    },
+    "ai_draft": null,
+    "screenshot": null,
+    "resolved_by": null,
+    "resolved_at": null,
+    "resolution_notes": null
+  },
+  {
+    "ticket_id": "INC-20261127-0004",
+    "created_at": "2026-11-27T16:18:45Z",
+    "user_id": "SO-EMP-1001",
+    "user_role": "employee",
+    "status": "Resolved",
+    "escalation_reason": "NO_AUTHORIZED_SOP",
+    "extraction": {
+      "app_name": "Windows Terminal (AWS CLI)",
+      "error_code": "AccessDenied (HTTP 403)",
+      "error_summary": "AWS CLI sts assume-role command failed with AccessDenied HTTP 403 when requesting deployment role credentials.",
+      "severity": "High",
+      "box_2d": [
+        320,
+        90,
+        690,
+        910
+      ],
+      "visible_text": "An error occurred (AccessDenied) when calling the AssumeRole operation: User: arn:aws:iam::482910384712:user/dev-build is not authorized to perform: sts:AssumeRole on resource: arn:aws:iam::482910384712:role/prod-deploy-role (HTTP 403)."
+    },
+    "triage": {
+      "root_cause": "No employee-authorized runbook matched this incident. Escalated to IT Support for administrative review.",
+      "remediation_steps": [
+        "Ticket has been queued for IT Support with extracted error metadata.",
+        "Do not retry elevated role assumption until IT Support verifies IAM permissions."
+      ],
+      "executable_command": "",
+      "cited_sop": "ESCALATE_TO_IT_SUPPORT",
+      "confidence": 0.0
+    },
+    "retrieval": [],
+    "telemetry": {
+      "vision_ms": 874,
+      "rag_ms": 53,
+      "llm_ms": 0,
+      "total_ms": 927
+    },
+    "ai_draft": {
+      "root_cause": "Caller IAM identity lacks sts:AssumeRole permission or the target role trust policy does not allow the caller principal or required MFA/ExternalId condition.",
+      "remediation_steps": [
+        "Verify the caller active identity with aws sts get-caller-identity to rule out an expired session token.",
+        "Inspect the target role AssumeRolePolicyDocument and MaxSessionDuration via aws iam get-role --role-name <ROLE>.",
+        "Check attached policies and confirm no permission boundary or AWS Organizations SCP denies sts:AssumeRole.",
+        "Instruct the user to refresh SSO credentials or route a trust policy update to Cloud Security Ops."
+      ],
+      "executable_command": "aws sts get-caller-identity && aws iam get-role --role-name prod-deploy-role --query \"Role.{Arn:Arn,MaxSessionDuration:MaxSessionDuration,TrustPolicy:AssumeRolePolicyDocument}\"",
+      "cited_sop": "SOP-AWS-03.md",
+      "confidence": 0.93
+    },
+    "screenshot": null,
+    "resolved_by": "SO-TCH-2001",
+    "resolved_at": "2026-12-03T18:00:32Z",
+    "resolution_notes": "hahahah"
+  },
+  {
+    "ticket_id": "INC-20261130-0005",
+    "created_at": "2026-11-30T11:05:33Z",
+    "user_id": "SO-EMP-1004",
+    "user_role": "employee",
+    "status": "Resolved",
+    "escalation_reason": "NO_AUTHORIZED_SOP",
+    "extraction": {
+      "app_name": "Kubernetes Dashboard (kubectl)",
+      "error_code": "ImagePullBackOff / CrashLoopBackOff",
+      "error_summary": "Staging Kubernetes pod payments-worker-7c9f4b failed to pull container image and entered CrashLoopBackOff.",
+      "severity": "Critical",
+      "box_2d": [
+        260,
+        110,
+        740,
+        920
+      ],
+      "visible_text": "payments-worker-7c9f4b-x9k2p 0/1 ImagePullBackOff 5 12m | Warning Failed Back-off pulling image registry.internal.corp/payments:2.14.0 | CrashLoopBackOff"
+    },
+    "triage": {
+      "root_cause": "No employee-authorized runbook matched this incident. Escalated to IT Support for administrative review.",
+      "remediation_steps": [
+        "Ticket has been queued for IT Support with extracted error metadata.",
+        "Await technician follow-up before modifying cluster deployments."
+      ],
+      "executable_command": "",
+      "cited_sop": "ESCALATE_TO_IT_SUPPORT",
+      "confidence": 0.0
+    },
+    "retrieval": [],
+    "telemetry": {
+      "vision_ms": 912,
+      "rag_ms": 81,
+      "llm_ms": 0,
+      "total_ms": 993
+    },
+    "ai_draft": {
+      "root_cause": "No matching SOP exists in the knowledge base (including IT Support runbooks) for Kubernetes ImagePullBackOff or CrashLoopBackOff incidents.",
+      "remediation_steps": [
+        "Diagnostic question: Which cluster and namespace hosts payments-worker-7c9f4b?",
+        "Diagnostic question: Was the image tag registry.internal.corp/payments:2.14.0 published by CI and is the imagePullSecret valid?",
+        "Diagnostic question: What container exit code and termination message appear in pod events and previous container logs?"
+      ],
+      "executable_command": "",
+      "cited_sop": "ESCALATE_TO_IT_SUPPORT",
+      "confidence": 0.0
+    },
+    "screenshot": null,
+    "resolved_by": "SO-TCH-2001",
+    "resolved_at": "2026-12-03T18:00:22Z",
+    "resolution_notes": "done"
+  },
+  {
+    "ticket_id": "INC-20261203-0001",
+    "created_at": "2026-12-03T17:35:22Z",
+    "user_id": "SO-EMP-1001",
+    "user_role": "employee",
+    "status": "Auto-Resolved",
+    "escalation_reason": null,
+    "extraction": {
+      "error_detected": true,
+      "box_2d": [
+        94,
+        140,
+        878,
+        850
+      ],
+      "app_name": "Docker Desktop",
+      "error_code": "WSL_E_DEFAULT_DISTRO_NOT_FOUND (0x80070422)",
+      "error_summary": "Docker Desktop stopped due to an unexpected WSL error and failed to initialize the WSL2 backend.",
+      "severity": "High",
+      "visible_text": "Docker Desktop - Unexpected WSL Error\nDocker Desktop stopped - WSL2 backend failed to initialize\nError Code: WSL_E_DEFAULT_DISTRO_NOT_FOUND (0x80070422)\nerror during connect: This error may indicate that the docker daemon is not running\nopen //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.\nWindows service com.docker.service returned status 0x80070422."
+    },
+    "triage": {
+      "root_cause": "Docker Desktop on Windows depends on an active WSL2 kernel, a registered default Linux distribution, and the Windows Subsystem for Linux / Hyper-V host services. Common causes include an unregistered or corrupted default WSL distro (WSL_E_DEFAULT_DISTRO_NOT_FOUND), an outdated WSL kernel package, or a stopped LxssManager / com.docker.service Windows service returning error 0x80070422.",
+      "remediation_steps": [
+        "Open Windows PowerShell as a standard user and inspect the current WSL kernel and default distribution state.",
+        "List all installed distributions and confirm whether a default distribution is registered and running WSL version 2.",
+        "If no distribution is installed or the default is missing, install Ubuntu and assign it as the default WSL2 distribution.",
+        "Update the WSL kernel to the latest Microsoft Store release.",
+        "Quit Docker Desktop completely from the Windows system tray, wait 10 seconds, and launch Docker Desktop again.",
+        "If Windows reports 0x80070422, verify in Windows Services (services.msc) that Docker Desktop Service is set to Automatic and running, then restart Docker Desktop."
+      ],
+      "executable_command": "",
+      "cited_sop": "SOP-DOCKER-01.md",
+      "confidence": 1.0
+    },
+    "retrieval": [
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.016086
+      },
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.016081
+      },
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.015831
+      }
+    ],
+    "telemetry": {
+      "vision_ms": 16141,
+      "rag_ms": 39,
+      "llm_ms": 15904,
+      "total_ms": 32092
+    },
+    "ai_draft": null,
+    "screenshot": "data/screenshots/INC-20261203-0001.png",
+    "resolved_by": null,
+    "resolved_at": null,
+    "resolution_notes": null
+  },
+  {
+    "ticket_id": "INC-20261203-0002",
+    "created_at": "2026-12-03T17:45:24Z",
+    "user_id": "SO-EMP-1001",
+    "user_role": "employee",
+    "status": "Auto-Resolved",
+    "escalation_reason": null,
+    "extraction": {
+      "error_detected": true,
+      "box_2d": [
+        91,
+        141,
+        877,
+        849
+      ],
+      "app_name": "Docker Desktop",
+      "error_code": "0x80070422",
+      "error_summary": "Docker Desktop encountered an unexpected WSL error where the WSL2 backend failed to initialize and the Windows service returned status 0x80070422.",
+      "severity": "High",
+      "visible_text": "Docker Desktop - Unexpected WSL Error\nDocker Desktop stopped - WSL2 backend failed to initialize\nError Code: WSL_E_DEFAULT_DISTRO_NOT_FOUND (0x80070422)\nerror during connect: This error may indicate that the docker daemon is not running\nopen //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.\nWindows service com.docker.service returned status 0x80070422.\nQuit Docker"
+    },
+    "triage": {
+      "root_cause": "Docker Desktop on Windows encountered an unexpected WSL error where the WSL2 backend failed to initialize and the Windows service returned status 0x80070422.",
+      "remediation_steps": [
+        "Open Windows PowerShell as a standard user and inspect the current WSL kernel and default distribution state.",
+        "List all installed distributions and confirm whether a default distribution is registered and running WSL version 2.",
+        "If no distribution is installed or the default is missing, install Ubuntu and assign it as the default WSL2 distribution.",
+        "Update the WSL kernel to the latest Microsoft Store release.",
+        "Quit Docker Desktop completely from the Windows system tray, wait 10 seconds, and launch Docker Desktop again.",
+        "If Windows reports 0x80070422, verify in Windows Services (services.msc) that Docker Desktop Service is set to Automatic and running, then restart Docker Desktop."
+      ],
+      "executable_command": "",
+      "cited_sop": "SOP-DOCKER-01.md",
+      "confidence": 1.0
+    },
+    "retrieval": [
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.016288
+      },
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.016235
+      },
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.015774
+      }
+    ],
+    "telemetry": {
+      "vision_ms": 4140,
+      "rag_ms": 44,
+      "llm_ms": 6431,
+      "total_ms": 10622
+    },
+    "ai_draft": null,
+    "screenshot": "data/screenshots/INC-20261203-0002.png",
+    "resolved_by": null,
+    "resolved_at": null,
+    "resolution_notes": null
+  },
+  {
+    "ticket_id": "INC-20261203-0003",
+    "created_at": "2026-12-03T17:53:44Z",
+    "user_id": "SO-EMP-1001",
+    "user_role": "employee",
+    "status": "Resolved",
+    "escalation_reason": "MODEL_ESCALATED",
+    "extraction": {
+      "error_detected": true,
+      "box_2d": [
+        182,
+        14,
+        335,
+        966
+      ],
+      "app_name": "Windows PowerShell",
+      "error_code": "AccessDenied",
+      "error_summary": "AWS CLI encountered an AccessDenied error when attempting to assume the specified IAM role.",
+      "severity": "Medium",
+      "visible_text": "An error occurred (AccessDenied) when calling the AssumeRole operation: User: arn:aws:iam::482910384712:user/dev-build is not authorized to perform: sts:AssumeRole on resource: arn:aws:iam::482910384712:role/prod-deploy-role\nHTTP Status Code: 403 (AccessDenied)"
+    },
+    "triage": {
+      "root_cause": "The retrieved SOPs do not cover the AWS IAM AccessDenied error encountered during the AssumeRole operation.",
+      "remediation_steps": [
+        "Incident escalated to IT Support for manual investigation."
+      ],
+      "executable_command": "",
+      "cited_sop": "ESCALATE_TO_IT_SUPPORT",
+      "confidence": 0.0
+    },
+    "retrieval": [
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.006557
+      },
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.006452
+      },
+      {
+        "source": "SOP-GIT-05.md",
+        "access_level": "employee",
+        "score": 0.006349
+      }
+    ],
+    "telemetry": {
+      "vision_ms": 15207,
+      "rag_ms": 105,
+      "llm_ms": 13583,
+      "total_ms": 28909
+    },
+    "ai_draft": null,
+    "screenshot": "data/screenshots/INC-20261203-0003.png",
+    "resolved_by": "SO-TCH-2001",
+    "resolved_at": "2026-12-03T18:00:10Z",
+    "resolution_notes": "yes it is resolved i have done it thnk me"
+  }
+]
