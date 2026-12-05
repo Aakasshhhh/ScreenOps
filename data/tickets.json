@@ -506,5 +506,259 @@
     "resolved_by": null,
     "resolved_at": null,
     "resolution_notes": null
+  },
+  {
+    "ticket_id": "INC-20261205-0001",
+    "created_at": "2026-12-05T09:26:52Z",
+    "user_id": "SO-EMP-1001",
+    "user_role": "employee",
+    "status": "Auto-Resolved",
+    "escalation_reason": null,
+    "extraction": {
+      "error_detected": true,
+      "box_2d": [
+        95,
+        141,
+        875,
+        849
+      ],
+      "app_name": "Docker Desktop",
+      "error_code": "0x80070422",
+      "error_summary": "Docker Desktop encountered an unexpected WSL error as the WSL2 backend failed to initialize and the service returned status 0x80070422.",
+      "severity": "High",
+      "visible_text": "Docker Desktop - Unexpected WSL Error Docker Desktop stopped - WSL2 backend failed to initialize Error Code: WSL_E_DEFAULT_DISTRO_NOT_FOUND (0x80070422) error during connect: This error may indicate that the docker daemon is not running open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified. Windows service com.docker.service returned status 0x80070422. Quit Docker"
+    },
+    "triage": {
+      "root_cause": "Docker Desktop on Windows encountered an unexpected WSL error where the WSL2 backend failed to initialize and the Windows service com.docker.service returned status 0x80070422, indicating a stopped Windows service or unregistered default WSL distro.",
+      "remediation_steps": [
+        "Open Windows PowerShell as a standard user and inspect the current WSL kernel and default distribution state.",
+        "List all installed distributions and confirm whether a default distribution is registered and running WSL version 2.",
+        "If no distribution is installed or the default is missing, install Ubuntu and assign it as the default WSL2 distribution.",
+        "Update the WSL kernel to the latest Microsoft Store release.",
+        "Quit Docker Desktop completely from the Windows system tray, wait 10 seconds, and launch Docker Desktop again.",
+        "Verify in Windows Services that Docker Desktop Service is set to Automatic and running, then restart Docker Desktop."
+      ],
+      "executable_command": "",
+      "cited_sop": "SOP-DOCKER-01.md",
+      "confidence": 0.95
+    },
+    "retrieval": [
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.016185
+      },
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.016129
+      },
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.016081
+      }
+    ],
+    "telemetry": {
+      "vision_ms": 5305,
+      "rag_ms": 39,
+      "llm_ms": 2845,
+      "total_ms": 8200
+    },
+    "ai_draft": null,
+    "screenshot": "data/screenshots/INC-20261205-0001.png",
+    "resolved_by": null,
+    "resolved_at": null,
+    "resolution_notes": null
+  },
+  {
+    "ticket_id": "INC-20261205-0002",
+    "created_at": "2026-12-05T09:34:38Z",
+    "user_id": "SO-EMP-1001",
+    "user_role": "employee",
+    "status": "Resolved",
+    "escalation_reason": "MODEL_ESCALATED",
+    "extraction": {
+      "error_detected": true,
+      "box_2d": [
+        183,
+        10,
+        342,
+        981
+      ],
+      "app_name": "Windows PowerShell",
+      "error_code": "AccessDenied",
+      "error_summary": "AWS CLI assume-role operation failed with AccessDenied (403) because user/dev-build is not authorized to perform sts:AssumeRole.",
+      "severity": "Medium",
+      "visible_text": "An error occurred (AccessDenied) when calling the AssumeRole operation: User: arn:aws:iam::482910384712:user/dev-build is not authorized to perform: sts:AssumeRole on resource: arn:aws:iam::482910384712:role/prod-deploy-role\nHTTP Status Code: 403 (AccessDenied)"
+    },
+    "triage": {
+      "root_cause": "The retrieved SOPs do not cover AWS CLI AssumeRole AccessDenied errors.",
+      "remediation_steps": [
+        "Incident escalated to IT Support for manual investigation."
+      ],
+      "executable_command": "",
+      "cited_sop": "ESCALATE_TO_IT_SUPPORT",
+      "confidence": 0.0
+    },
+    "retrieval": [
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.006557
+      },
+      {
+        "source": "SOP-GIT-05.md",
+        "access_level": "employee",
+        "score": 0.006452
+      },
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.006349
+      }
+    ],
+    "telemetry": {
+      "vision_ms": 3058,
+      "rag_ms": 44,
+      "llm_ms": 1296,
+      "total_ms": 4407
+    },
+    "ai_draft": {
+      "root_cause": "An AccessDenied HTTP 403 response on sts:AssumeRole occurs when the caller principal lacks an explicit sts:AssumeRole allow policy, the target IAM role trust policy does not list the caller ARN or required conditions, an SCP blocks the target region, or the caller is presenting an expired STS session token.",
+      "remediation_steps": [
+        "Verify the caller principal has an explicit sts:AssumeRole allow policy.",
+        "Ensure the target IAM role trust policy lists the caller ARN and required conditions.",
+        "Check for any Service Control Policies (SCPs) blocking access.",
+        "Verify the caller session token is not expired."
+      ],
+      "executable_command": "",
+      "cited_sop": "SOP-AWS-03.md",
+      "confidence": 0.95
+    },
+    "screenshot": "data/screenshots/INC-20261205-0002.png",
+    "resolved_by": "SO-TCH-2001",
+    "resolved_at": "2026-12-05T09:38:41Z",
+    "resolution_notes": "Hey Employee, your error has been resolved!!"
+  },
+  {
+    "ticket_id": "INC-20261205-0003",
+    "created_at": "2026-12-05T09:37:25Z",
+    "user_id": "SO-TCH-2001",
+    "user_role": "it_support",
+    "status": "Auto-Resolved",
+    "escalation_reason": null,
+    "extraction": {
+      "error_detected": true,
+      "box_2d": [
+        139,
+        13,
+        342,
+        981
+      ],
+      "app_name": "Windows PowerShell",
+      "error_code": "AccessDenied",
+      "error_summary": "AWS CLI STS AssumeRole operation failed due to insufficient permissions (AccessDenied / HTTP 403).",
+      "severity": "Medium",
+      "visible_text": "An error occurred (AccessDenied) when calling the AssumeRole operation: User: arn:aws:iam::482910384712:user/dev-build is not authorized to perform: sts:AssumeRole on resource: arn:aws:iam::482910384712:role/prod-deploy-role\nHTTP Status Code: 403 (AccessDenied)"
+    },
+    "triage": {
+      "root_cause": "An AccessDenied HTTP 403 response on sts:AssumeRole occurs when the caller principal lacks an explicit sts:AssumeRole allow policy, the target IAM role trust policy does not list the caller ARN, or an SCP blocks access.",
+      "remediation_steps": [
+        "Verify the caller principal has an explicit sts:AssumeRole allow policy.",
+        "Verify the target IAM role trust policy lists the caller ARN.",
+        "Check for any Service Control Policies (SCP) blocking the operation or region."
+      ],
+      "executable_command": "",
+      "cited_sop": "SOP-AWS-03.md",
+      "confidence": 0.95
+    },
+    "retrieval": [
+      {
+        "source": "SOP-AWS-03.md",
+        "access_level": "it_support",
+        "score": 0.016393
+      },
+      {
+        "source": "SOP-AWS-03.md",
+        "access_level": "it_support",
+        "score": 0.016027
+      },
+      {
+        "source": "SOP-AWS-03.md",
+        "access_level": "it_support",
+        "score": 0.015975
+      }
+    ],
+    "telemetry": {
+      "vision_ms": 4166,
+      "rag_ms": 38,
+      "llm_ms": 1382,
+      "total_ms": 5595
+    },
+    "ai_draft": null,
+    "screenshot": "data/screenshots/INC-20261205-0003.png",
+    "resolved_by": null,
+    "resolved_at": null,
+    "resolution_notes": null
+  },
+  {
+    "ticket_id": "INC-20261205-0004",
+    "created_at": "2026-12-05T09:39:39Z",
+    "user_id": "SO-TCH-2001",
+    "user_role": "it_support",
+    "status": "Resolved",
+    "escalation_reason": "MODEL_ESCALATED",
+    "extraction": {
+      "error_detected": true,
+      "box_2d": [
+        375,
+        435,
+        474,
+        960
+      ],
+      "app_name": "Railway",
+      "error_code": "CRASHED",
+      "error_summary": "The deployment of the Predictive-Pulse-BP-Analysis service has crashed.",
+      "severity": "High",
+      "visible_text": "CRASHED Add initial requirements for project dependencies 3 minutes ago via GitHub Restart"
+    },
+    "triage": {
+      "root_cause": "The retrieved SOPs do not cover the Railway deployment crash error.",
+      "remediation_steps": [
+        "Incident escalated to IT Support for manual investigation."
+      ],
+      "executable_command": "",
+      "cited_sop": "ESCALATE_TO_IT_SUPPORT",
+      "confidence": 0.0
+    },
+    "retrieval": [
+      {
+        "source": "SOP-K8S-06.md",
+        "access_level": "employee",
+        "score": 0.009836
+      },
+      {
+        "source": "SOP-DOCKER-01.md",
+        "access_level": "employee",
+        "score": 0.006557
+      },
+      {
+        "source": "SOP-PYTHON-02.md",
+        "access_level": "employee",
+        "score": 0.006452
+      }
+    ],
+    "telemetry": {
+      "vision_ms": 12235,
+      "rag_ms": 58,
+      "llm_ms": 2511,
+      "total_ms": 14809
+    },
+    "ai_draft": null,
+    "screenshot": "data/screenshots/INC-20261205-0004.png",
+    "resolved_by": "SO-ADM-3001",
+    "resolved_at": "2026-12-05T09:53:54Z",
+    "resolution_notes": "done"
   }
 ]
