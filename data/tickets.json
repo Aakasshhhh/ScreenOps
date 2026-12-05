@@ -445,5 +445,66 @@
     "resolved_by": "SO-TCH-2001",
     "resolved_at": "2026-12-03T18:00:10Z",
     "resolution_notes": "yes it is resolved i have done it thnk me"
+  },
+  {
+    "ticket_id": "INC-20261204-0001",
+    "created_at": "2026-12-04T07:24:39Z",
+    "user_id": "SO-EMP-1001",
+    "user_role": "employee",
+    "status": "Auto-Resolved",
+    "escalation_reason": null,
+    "extraction": {
+      "error_detected": true,
+      "box_2d": [
+        260,
+        525,
+        307,
+        727
+      ],
+      "app_name": "Windows PowerShell",
+      "error_code": "ImagePullBackOff",
+      "error_summary": "Kubernetes pod is failing to pull the specified container image.",
+      "severity": "Medium",
+      "visible_text": "frontend-js-859f4c986-285f4 0/1 ImagePullBackOff 0 12m"
+    },
+    "triage": {
+      "root_cause": "The Kubernetes pod is stuck in ImagePullBackOff due to a failure in pulling the specified container image.",
+      "remediation_steps": [
+        "Inspect pod status, recent events, and container restart counts in the target namespace.",
+        "Review the Events section and Last State termination reason for the failing container.",
+        "Verify the image name, tag, and registry pull secret, confirm registry reachability, and ensure the image tag exists in the registry."
+      ],
+      "executable_command": "kubectl describe pod frontend-js-859f4c986-285f4 -n default",
+      "cited_sop": "SOP-K8S-06.md",
+      "confidence": 0.95
+    },
+    "retrieval": [
+      {
+        "source": "SOP-K8S-06.md",
+        "access_level": "employee",
+        "score": 0.016393
+      },
+      {
+        "source": "SOP-K8S-06.md",
+        "access_level": "employee",
+        "score": 0.016129
+      },
+      {
+        "source": "SOP-K8S-06.md",
+        "access_level": "employee",
+        "score": 0.015774
+      }
+    ],
+    "telemetry": {
+      "vision_ms": 5861,
+      "rag_ms": 37,
+      "llm_ms": 5214,
+      "total_ms": 11119
+    },
+    "ai_draft": null,
+    "screenshot": "data/screenshots/INC-20261204-0001.png",
+    "resolved_by": null,
+    "resolved_at": null,
+    "resolution_notes": null
   }
 ]
